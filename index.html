@@ -101,6 +101,38 @@ h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(30px,4vw
 .proj .metrics{margin-top:18px}
 .more-work{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
 .proj.wide .pubgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:0 48px;padding-top:18px}.proj.wide .head p{margin-bottom:18px}.proj .pubsec ul{margin:0}.proj .pubsec li{margin-bottom:8px}.lead2{margin-top:-8px}
+
+/* motion */
+body{overflow-x:hidden}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:30;pointer-events:none}
+nav ul a.active{color:var(--ink);box-shadow:0 1px 0 var(--accent)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero h1,.hero .eyebrow,.hero .role,.hero .rule,.hero .lead,.hero .cta{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .eyebrow{animation-delay:.05s}.hero h1{animation-delay:.15s}.hero .role{animation-delay:.3s}.hero .rule{animation-delay:.35s}.hero .lead{animation-delay:.45s}.hero .cta{animation-delay:.55s}
+.hero-photo{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .25s both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+main,section{position:relative}
+section.fx{overflow:hidden}
+section.fx>.wrap{position:relative;z-index:1}
+.fl{position:absolute;pointer-events:none;z-index:0;will-change:transform}
+.fl.blob{border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(15,122,85,.20),rgba(15,122,85,0) 70%);animation:drift 18s ease-in-out infinite}
+.fl.ring{border:1px solid rgba(15,122,85,.32);border-radius:50%;animation:drift 22s ease-in-out infinite reverse}
+.fl.dots{background-image:radial-gradient(rgba(15,122,85,.35) 1.2px,transparent 1.7px);background-size:16px 16px;opacity:.7;animation:drift 26s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(16px,-24px,0)}}
+.hero-bg{position:absolute;inset:0 0 auto 0;height:900px;overflow:hidden;pointer-events:none;z-index:0}
+.hero{position:relative;z-index:1}
+.chip-float{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:12px;letter-spacing:.08em;box-shadow:0 10px 24px rgba(0,0,0,.08);animation:bob 6s ease-in-out infinite}
+.chip-float i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.chip-float.c1{left:-4%;top:18%}.chip-float.c2{right:-2%;top:40%;animation-delay:-2s}.chip-float.c3{left:2%;bottom:20%;animation-delay:-4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:560px){.chip-float.c1{left:0}.chip-float.c2{right:0}.chip-float.c3{display:none}}
+@media(prefers-reduced-motion:reduce){
+ .rv{opacity:1;transform:none;transition:none}
+ .hero h1,.hero .eyebrow,.hero .role,.hero .rule,.hero .lead,.hero .cta,.hero-photo{animation:none}
+ .fl,.chip-float{animation:none}
+ html{scroll-behavior:auto}
+}
 /* skills + about */
 .two{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:center}
 .about-img img{width:100%;display:block;filter:none}
@@ -177,6 +209,7 @@ footer .wrap{display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
+<div id="prog" aria-hidden="true"></div>
 <header><div class="wrap"><nav>
   <a href="#top" class="logo">A<span>/</span>H</a>
   <ul><li><a href="#work">Projects</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#experience">Experience</a></li><li><a href="#publication">Publication</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#connect">Connect</a></li></ul>
@@ -190,13 +223,13 @@ footer .wrap{display:flex;justify-content:space-between}
     <h1>Ashraf<br>Ali Hassan</h1>
     <div class="role">AI Engineer &nbsp;·&nbsp; LLMs · RAG · Machine Learning</div>
     <div class="rule"></div>
-    <p class="lead">I recently completed my Master of Artificial Intelligence at Monash University. I build projects around LLMs, RAG and machine learning, and I like making sure they work properly beyond a demo.</p>
+    <p class="lead">I recently completed my Master of Artificial Intelligence at Monash. I build projects around LLMs, RAG and machine learning, and I like making sure they work properly beyond a demo.</p>
     <div class="cta">
       <a class="btn dark" href="#work">See my projects &rarr;</a>
       <a class="btn ghost" href="assets/Ashraf_Ali_Hassan_CV.pdf" download>Download CV</a>
     </div>
   </div>
-  <div class="hero-photo"><img src="assets/hero.png" alt="Portrait of Ashraf Ali Hassan"></div>
+  <div class="hero-photo"><img src="assets/hero.png" alt="Portrait of Ashraf Ali Hassan"><span class="chip-float c1"><i></i>RAG</span><span class="chip-float c2"><i></i>LLMs</span><span class="chip-float c3"><i></i>Python</span></div>
 </div>
 
 <section style="padding:0 0 84px"><div class="wrap">
@@ -215,7 +248,7 @@ footer .wrap{display:flex;justify-content:space-between}
 
     <article class="proj open">
       <button class="head" type="button" aria-expanded="true">
-        <div class="tag">RAG</div>
+        <div class="tag">RAG · Live demo</div>
         <h3>Plantation RAG</h3>
         <p>Ask a question about the FY2025 annual reports of three Malaysian plantation companies and get an answer with the exact page it came from.</p>
         <div class="hl"><b>26/31</b><span>correct on the held out test</span></div>
@@ -240,7 +273,7 @@ footer .wrap{display:flex;justify-content:space-between}
 
     <article class="proj">
       <button class="head" type="button" aria-expanded="false">
-        <div class="tag">RAG </div>
+        <div class="tag">RAG · Live demo</div>
         <h3>Menu RAG</h3>
         <p>Plans a three course menu around dietary needs like vegan, gluten free or nut free, searching 160k recipes. It started as a university NLP assignment.</p>
         <div class="hl"><b>78 s to 1 ms</b><span>search time</span></div>
@@ -330,8 +363,8 @@ footer .wrap{display:flex;justify-content:space-between}
   <div class="about">
     <div class="eyebrow green">About me</div>
     <h2>Hi, I'm Ashraf.</h2>
-    <p>I recently finished my Master of Artificial Intelligence at Monash University. Most of my recent work has been around RAG and LLM applications, but I also enjoy the engineering side of things: building the backend, testing what works and figuring out what needs fixing.</p>
-    <p>Outside tech, I enjoy singing, cooking, sketching, keeping fish and writing. I have also taken part in public speaking and creative writing competitions, so I am comfortable presenting ideas and explaining my work.</p>
+    <p>I recently finished my Master's in Artificial Intelligence at Monash University Malaysia. Most of my recent work has been around RAG and LLM applications, but I also enjoy the engineering side of things: building the backend, testing what works and figuring out what needs fixing.</p>
+    <p>Outside tech, I enjoy cooking, sketching, keeping fish and writing. I have also taken part in public speaking and creative writing competitions, so I am comfortable presenting ideas and explaining my work.</p>
     <div class="chips"><span>Python</span><span>LLMs</span><span>RAG</span><span>BM25 and embeddings</span><span>LLM as judge</span><span>Streamlit</span><span>FastAPI</span><span>Java</span><span>C++</span></div>
   </div>
 </div></section>
@@ -464,6 +497,56 @@ document.getElementById('cf').addEventListener('submit',function(e){
 </script>
 
 <footer><div class="wrap"><span>© 2026 Ashraf Ali Hassan</span><span>AI Engineer</span></div></footer>
-
+<script>
+(function(){
+  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fl(parent,cls,css){var d=document.createElement('div');d.className='fl '+cls;d.setAttribute('aria-hidden','true');d.dataset.sp=css.sp||0;delete css.sp;for(var k in css)d.style[k]=css[k];parent.appendChild(d);return d}
+  var main=document.getElementById('top');
+  var hb=document.createElement('div');hb.className='hero-bg';main.insertBefore(hb,main.firstChild);
+  fl(hb,'blob',{width:'520px',height:'520px',left:'-160px',top:'120px',sp:-.06});
+  fl(hb,'ring',{width:'360px',height:'360px',right:'8%',top:'60px',sp:.08});
+  fl(hb,'dots',{width:'180px',height:'120px',right:'4%',bottom:'140px',sp:.05});
+  fl(hb,'blob',{width:'320px',height:'320px',right:'30%',bottom:'-80px',sp:.04});
+  [['about',[['blob',{width:'420px',height:'420px',right:'-120px',top:'-60px',sp:-.05}],['dots',{width:'140px',height:'100px',left:'3%',bottom:'30px',sp:.04}]]],
+   ['connect',[['ring',{width:'260px',height:'260px',left:'-80px',top:'40px',sp:.06}],['blob',{width:'380px',height:'380px',right:'-120px',bottom:'-100px',sp:-.05}]]],
+   ['message',[['dots',{width:'160px',height:'110px',right:'5%',top:'40px',sp:.05}],['blob',{width:'340px',height:'340px',left:'-100px',bottom:'-80px',sp:-.04}]]]
+  ].forEach(function(x){var sec=document.getElementById(x[0]);if(!sec)return;sec.classList.add('fx');x[1].forEach(function(f){fl(sec,f[0],f[1])})});
+  var fls=[].slice.call(document.querySelectorAll('.fl'));
+  var sel=['.sec-head','.hint','.focus div','.proj','.more-work','.about-img','.about>*','.skills>div','.tl .when','.tl .what','.ach>div','.cc','.form','#connect .wrap>div:first-child','#message .wrap>div:first-child'];
+  var els=[];
+  sel.forEach(function(q){[].forEach.call(document.querySelectorAll(q),function(e){if(els.indexOf(e)<0){els.push(e);e.classList.add('rv')}})});
+  function reveal(){
+    var vh=window.innerHeight;
+    els.forEach(function(e){
+      if(e.classList.contains('in'))return;
+      var r=e.getBoundingClientRect();
+      if(r.top<vh*0.92){
+        var n=0;
+        [].forEach.call(e.parentElement.children,function(c){if(c.classList.contains('in')&&c._t&&Date.now()-c._t<400)n++});
+        e.style.transitionDelay=Math.min(n,5)*90+'ms';
+        e._t=Date.now();e.classList.add('in');
+      }
+    });
+  }
+  var links=[].slice.call(document.querySelectorAll('nav ul a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var y=window.pageYOffset,h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+    var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<window.innerHeight*0.4)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    if(!rm)fls.forEach(function(f){f.style.translate='0 '+(y*(+f.dataset.sp||0))+'px'});
+    reveal();
+  }
+  var tick=false;
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;onScroll()})}},{passive:true});
+  window.addEventListener('resize',onScroll);
+  window.addEventListener('load',onScroll);
+  window.addEventListener('beforeprint',function(){els.forEach(function(e){e.classList.add('in')})});
+  onScroll();
+  var n=0,iv=setInterval(function(){onScroll();if(++n>20)clearInterval(iv)},500);
+})();
+</script>
 </body>
 </html>
