@@ -95,9 +95,8 @@ h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(30px,4vw
 .ach b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:19px;margin-bottom:6px}
 .ach p{font-size:14px;color:#555}
 /* contact */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.contact h3{font-family:'Playfair Display',serif;font-weight:500;font-size:22px}
-.form{background:#fff;border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;gap:14px}
+.links-list{max-width:720px;margin:0 auto}
+.form{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;gap:14px}
 .form input,.form textarea{font:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:0;resize:vertical}
 .form input:focus,.form textarea:focus{border-color:var(--accent)}
 .form button{cursor:pointer;justify-content:center}
@@ -114,7 +113,7 @@ footer .wrap{display:flex;justify-content:space-between}
  .hero-photo{max-width:340px;justify-self:center}
  .focus,.pub:hover{transform:none}.pub h3{font-size:24px}.pub p{margin-bottom:14px}.pubsec{margin-bottom:18px}.pubsec h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}.pubsec p{margin-bottom:0;font-size:14.5px}.pubsec b{font-weight:500;color:var(--ink)}
 .ach{grid-template-columns:1fr 1fr}
- .projects,.two,.contact,.more-grid{grid-template-columns:1fr}
+ .projects,.two,.more-grid{grid-template-columns:1fr}
  .card.big{grid-column:auto;display:flex}
  .tl{grid-template-columns:1fr}
  .tl .when{border-bottom:0;padding-bottom:0}
@@ -127,8 +126,8 @@ footer .wrap{display:flex;justify-content:space-between}
 <body>
 <header><div class="wrap"><nav>
   <a href="#top" class="logo">A<span>/</span>H</a>
-  <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#publication">Publication</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#contact">Contact</a></li></ul>
-  <a class="btn dark" href="#contact">Let's talk &rarr;</a>
+  <ul><li><a href="#work">Projects</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#experience">Experience</a></li><li><a href="#publication">Publication</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#connect">Connect</a></li></ul>
+  <a class="btn dark" href="#message">Let's talk &rarr;</a>
 </nav></div></header>
 
 <main id="top">
@@ -252,23 +251,29 @@ footer .wrap{display:flex;justify-content:space-between}
   </div>
 </div></section>
 
-<section id="experience"><div class="wrap">
-  <div class="sec-head reveal"><div><div class="eyebrow green">Path so far</div><h2>Education &amp; experience</h2></div></div>
-  <div class="tl reveal">
+<section id="education"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow green">Where I studied</div><h2>Education</h2></div></div>
+  <div class="tl">
     <div class="when">2025 – 2026</div>
     <div class="what"><h3>Master of Artificial Intelligence</h3><div class="org">Monash University</div><p>Coursework: Machine Learning, Natural Language Processing, Multi-Agent Systems, Automated Planning.</p></div>
     <div class="when">2020 – 2024</div>
     <div class="what"><h3>B.Tech, Computer Science &amp; Engineering</h3><div class="org">Glocal University, India · CGPA 8.89/10</div><p>Glocal Scholarship, awarded to the top 10 students of the university.</p></div>
-    <div class="when">Jun – Aug 2023</div>
-    <div class="what"><h3>Data Analyst Intern</h3><div class="org">Inverted Energy Pvt. Ltd., India</div><p>Wrote battery-cell classification code that the company adopted in its cell screening process, automated capacity and energy tests, and built Tkinter tools and BMS dashboards.</p></div>
-    <div class="when">Apr – May 2022</div>
-    <div class="what"><h3>Research Assistant, NLP &amp; Data Engineering</h3><div class="org">Monash University</div><p>Collected and preprocessed 15,000+ tweets for research analysis.</p></div>
     <div class="when">2018 – 2020</div>
     <div class="what"><h3>School</h3><div class="org">ISC 2020: 86% · ICSE 2018: 83%</div><p>Scored 100/100 in Computer Science in ISC 2020.</p></div>
   </div>
 </div></section>
 
-<section id="publication" class="alt"><div class="wrap">
+<section id="experience" class="alt"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow green">Where I've worked</div><h2>Experience</h2></div></div>
+  <div class="tl">
+    <div class="when">Jun – Aug 2023</div>
+    <div class="what"><h3>Data Analyst Intern</h3><div class="org">Inverted Energy Pvt. Ltd., India</div><p>Wrote battery-cell classification code that the company adopted in its cell screening process, automated capacity and energy tests, and built Tkinter tools and BMS dashboards.</p></div>
+    <div class="when">Apr – May 2022</div>
+    <div class="what"><h3>Research Assistant, NLP &amp; Data Engineering</h3><div class="org">Monash University</div><p>Collected and preprocessed 15,000+ tweets for research analysis.</p></div>
+  </div>
+</div></section>
+
+<section id="publication"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow green">Research</div><h2>Publication</h2></div></div>
   <article class="card big pub">
     <div class="left">
@@ -291,7 +296,7 @@ footer .wrap{display:flex;justify-content:space-between}
   </article>
 </div></section>
 
-<section id="achievements"><div class="wrap">
+<section id="achievements" class="alt"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow green">Recognition</div><h2>Achievements</h2></div></div>
   <div class="ach">
     <div><b>Glocal Scholarship</b><p>Top 10 students of the university, 2020 – 2024.</p></div>
@@ -303,29 +308,33 @@ footer .wrap{display:flex;justify-content:space-between}
   </div>
 </div></section>
 
-<section id="contact" class="alt"><div class="wrap">
-  <div style="text-align:center;margin-bottom:48px">
-    <div class="eyebrow green">Contact</div>
+<section id="connect"><div class="wrap">
+  <div style="text-align:center;margin-bottom:40px">
+    <div class="eyebrow green">Connect</div>
     <h2 style="margin:10px 0 12px">Let's connect</h2>
-    <p style="color:var(--mute);max-width:520px;margin:0 auto">Open to AI engineer roles. If you're hiring or want to collaborate on something, send me a message.</p>
+    <p style="color:var(--mute);max-width:520px;margin:0 auto">Open to AI engineer roles. Find me on any of these.</p>
   </div>
-  <div class="contact">
-    <form class="form" id="cf">
-      <h3>Send a message</h3>
-      <input id="cn" placeholder="Your name" required>
-      <input id="ce" type="email" placeholder="Your email" required>
-      <textarea id="cm" rows="5" placeholder="Your message" required></textarea>
-      <button class="btn dark" type="submit">Send message &rarr;</button>
-      <small>Opens your email app with the message filled in.</small>
-    </form>
-    <div>
-      <h3 style="margin-bottom:14px">Connect with me</h3>
-      <a class="cc" href="mailto:ashrafalihassan012@gmail.com"><span>Email</span>ashrafalihassan012@gmail.com</a>
-      <a class="cc" href="https://github.com/ashrafhassaan1/" target="_blank" rel="noopener"><span>GitHub</span>ashrafhassaan1</a>
-      <a class="cc" href="https://www.linkedin.com/in/ashraf-ali-hassan/" target="_blank" rel="noopener"><span>LinkedIn</span>ashraf-ali-hassan</a>
-      <a class="cc" href="assets/Ashraf_Ali_Hassan_CV.pdf" download><span>Resume</span>Download CV (PDF)</a>
-    </div>
+  <div class="links-list">
+    <a class="cc" href="mailto:ashrafalihassan012@gmail.com"><span>Email</span>ashrafalihassan012@gmail.com</a>
+    <a class="cc" href="https://github.com/ashrafhassaan1/" target="_blank" rel="noopener"><span>GitHub</span>ashrafhassaan1</a>
+    <a class="cc" href="https://www.linkedin.com/in/ashraf-ali-hassan/" target="_blank" rel="noopener"><span>LinkedIn</span>ashraf-ali-hassan</a>
+    <a class="cc" href="assets/Ashraf_Ali_Hassan_CV.pdf" download><span>Resume</span>Download CV (PDF)</a>
   </div>
+</div></section>
+
+<section id="message" class="alt"><div class="wrap">
+  <div style="text-align:center;margin-bottom:40px">
+    <div class="eyebrow green">Let's talk</div>
+    <h2 style="margin:10px 0 12px">Send me a message</h2>
+    <p style="color:var(--mute);max-width:520px;margin:0 auto">Hiring, or want to collaborate? Write a few lines and I'll get back to you.</p>
+  </div>
+  <form class="form" id="cf">
+    <input id="cn" placeholder="Your name" required>
+    <input id="ce" type="email" placeholder="Your email" required>
+    <textarea id="cm" rows="5" placeholder="Your message" required></textarea>
+    <button class="btn dark" type="submit">Send message &rarr;</button>
+    <small>Opens your email app with the message filled in.</small>
+  </form>
 </div></section>
 </main>
 <script>document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var n=cn.value,m=cm.value,f=ce.value;location.href='mailto:ashrafalihassan012@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+n)+'&body='+encodeURIComponent(m+'\n\n'+n+' ('+f+')')});</script>
