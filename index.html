@@ -334,7 +334,7 @@ footer .wrap{display:flex;justify-content:space-between}
     <input id="ce" type="email" placeholder="Your email" required>
     <textarea id="cm" rows="5" placeholder="Your message" required></textarea>
     <button class="btn dark" type="submit">Send message &rarr;</button>
-    <small>This opens Gmail (or your email app) with your message filled in, ready to send.</small>
+    <small>Your message is sent straight to my inbox.</small>
     <div id="cstatus" class="status" style="display:none"></div>
   </form>
 </div></section>
@@ -342,14 +342,19 @@ footer .wrap{display:flex;justify-content:space-between}
 <script>
 document.getElementById('cf').addEventListener('submit',function(e){
   e.preventDefault();
-  var to='ashrafalihassan012@gmail.com',n=document.getElementById('cn').value,f=document.getElementById('ce').value,m=document.getElementById('cm').value;
+  var to='ashrafalihassan012@gmail.com',btn=this.querySelector('button'),st=document.getElementById('cstatus');
+  var n=document.getElementById('cn').value,f=document.getElementById('ce').value,m=document.getElementById('cm').value;
   var subj='Portfolio enquiry from '+n,body=m+'\n\n'+n+' ('+f+')';
   var mail='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-  var gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-  var st=document.getElementById('cstatus');
-  st.innerHTML='Almost done. Send it with: <a href="'+gmail+'" target="_blank" rel="noopener">Gmail</a> or <a href="'+mail+'" target="_blank" rel="noopener">your email app</a>. Or email <b>'+to+'</b> directly.';
-  st.style.display='block';
-  window.open(gmail,'_blank','noopener');
+  var fallback='Could not send from here. Please <a href="'+mail+'">email me directly</a> at <b>'+to+'</b>.';
+  btn.disabled=true;btn.textContent='Sending...';
+  fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:n,email:f,message:m,_subject:subj,_replyto:f,_template:'table',_captcha:'false'})})
+  .then(function(r){return r.json()}).then(function(d){
+    if(d.success==='true'||d.success===true){st.innerHTML='Thanks, your message was sent. I will get back to you soon.';document.getElementById('cf').reset();}
+    else{st.innerHTML=fallback;}
+  }).catch(function(){st.innerHTML=fallback;})
+  .finally(function(){st.style.display='block';btn.disabled=false;btn.innerHTML='Send message &rarr;';});
 });
 </script>
 
