@@ -73,8 +73,8 @@ body.menu-open .mmenu a.big span{transform:none}
 .htext{position:relative;z-index:1}
 .eyebrow{font-size:13px;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
 .eyebrow.open{display:inline-flex;align-items:center;gap:10px}
-.eyebrow.open i{width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 0 rgba(14,14,14,.5);animation:pulse4 2s infinite}
-@keyframes pulse4{70%{box-shadow:0 0 0 9px rgba(14,14,14,0)}100%{box-shadow:0 0 0 0 rgba(14,14,14,0)}}
+.eyebrow.open i{width:9px;height:9px;border-radius:50%;background:#2f9e44;box-shadow:0 0 0 0 rgba(47,158,68,.6);animation:pulse4 2s infinite}
+@keyframes pulse4{70%{box-shadow:0 0 0 9px rgba(47,158,68,0)}100%{box-shadow:0 0 0 0 rgba(47,158,68,0)}}
 .hero h1{font-weight:600;text-transform:uppercase;font-size:clamp(64px,10.4vw,168px);line-height:.9;letter-spacing:-.035em;margin:20px 0 26px}
 .hero .role{font-size:14px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
 .hero .rule{width:44px;height:2px;background:var(--ink);margin:18px 0}
@@ -84,8 +84,14 @@ body.menu-open .mmenu a.big span{transform:none}
 .sbtn.dark{background:var(--ink);color:#fff}.sbtn.dark:hover{background:#fff;color:var(--ink)}
 .sbtn.ghost{color:var(--ink)}.sbtn.ghost:hover{background:var(--ink);color:#fff}
 .hero-photo{position:relative;z-index:2;align-self:end;justify-self:end;width:100%;max-width:440px}
-.hero-photo::before{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;background:var(--ink);right:10%;top:12%}
-.hero-photo img{position:relative;display:block;width:100%;height:auto;will-change:transform}
+.hero-photo{--mx:0;--my:0}
+.hero-photo::before{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;background:var(--ink);right:10%;top:12%;translate:calc(var(--mx)*-14px) calc(var(--my)*-10px);transition:translate .8s cubic-bezier(.2,.7,.2,1)}
+.hero-photo img{position:relative;display:block;width:100%;height:auto;will-change:transform,translate;transform:translate3d(calc(var(--mx)*10px),calc(var(--my)*6px),0);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.chip-float{translate:calc(var(--mx)*22px) calc(var(--my)*16px);transition:translate .8s cubic-bezier(.2,.7,.2,1)}
+.chip-float.c2{translate:calc(var(--mx)*-18px) calc(var(--my)*-12px)}
+@keyframes circleIn{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes photoIn{from{opacity:0;transform:translate3d(0,70px,0) scale(.96);filter:blur(6px)}to{opacity:1;transform:translate3d(calc(var(--mx)*10px),calc(var(--my)*6px),0);filter:none}}
+@keyframes chipIn{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 @media(min-width:1081px){.hero h1{margin-right:-22%}.hero-photo{margin-left:-16%}}
 .chip-float{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;font-size:12px;letter-spacing:.08em;box-shadow:0 10px 24px rgba(0,0,0,.12);animation:bob 6s ease-in-out infinite}
 .chip-float i{width:7px;height:7px;border-radius:50%;background:var(--ink)}
@@ -97,6 +103,10 @@ body.menu-open .mmenu a.big span{transform:none}
 .ready .hero .eyebrow,.ready .hero h1,.ready .hero .role,.ready .hero .rule,.ready .hero .lead,.ready .hero .cta{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .ready .hero .eyebrow{animation-delay:.05s}.ready .hero h1{animation-delay:.15s}.ready .hero .role{animation-delay:.3s}.ready .hero .rule{animation-delay:.35s}.ready .hero .lead{animation-delay:.45s}.ready .hero .cta{animation-delay:.55s}
 .ready .hero-photo{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .25s both}
+.ready .hero-photo::before{animation:circleIn 1.2s cubic-bezier(.2,.8,.2,1) .2s both}
+.ready .hero-photo img{animation:photoIn 1.3s cubic-bezier(.2,.8,.2,1) .4s backwards}
+.ready .chip-float{animation:chipIn .7s cubic-bezier(.3,1.6,.5,1) both,bob 6s ease-in-out infinite}
+.ready .chip-float.c1{animation-delay:1s,0s}.ready .chip-float.c2{animation-delay:1.15s,-2s}.ready .chip-float.c3{animation-delay:1.3s,-4s}
 /* floating marks behind the landing */
 .hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .fl{position:absolute;pointer-events:none;will-change:transform}
@@ -443,7 +453,7 @@ footer{background:var(--ink);color:var(--on-ink);padding:110px 0 32px;overflow:h
     <h1>Ashraf<br>Ali Hassan</h1>
     <div class="role">AI Engineer &nbsp;·&nbsp; LLMs · RAG · Machine Learning</div>
     <div class="rule"></div>
-    <p class="lead">I recently completed my Master of Artificial Intelligence at Monash. I build projects around LLMs, RAG and machine learning, and I like making sure they work properly beyond a demo.</p>
+    <p class="lead">I recently completed my Master of Artificial Intelligence at Monash University. I build projects around LLMs, RAG and machine learning, and I like making sure they work properly beyond a demo.</p>
     <div class="cta">
       <a class="sbtn dark" href="#work">See my projects &rarr;</a>
       <a class="sbtn ghost" href="assets/Ashraf_Ali_Hassan_CV.pdf" download>Download CV</a>
@@ -539,12 +549,12 @@ footer{background:var(--ink);color:var(--on-ink);padding:110px 0 32px;overflow:h
       <div class="f-back"></div>
       <div class="f-paper p2"></div>
       <div class="f-paper"><div class="mono"><span>Details &amp; source</span><span>Team</span></div><div class="big">6 people</div><div class="bl">FastAPI and React, live site</div></div>
-      <div class="f-front"><span class="mono">Project overview</span><h3>AI-Wrevolusi</h3><p>A Monash team project that helps working women in Malaysia get ready for AI. I built career directions.</p><div class="f-foot"><span class="mono">View project</span><span class="f-go">&#8599;</span></div></div>
+      <div class="f-front"><span class="mono">Project overview</span><h3>AI-Wrevolusi</h3><p>A Monash University team project that helps working women in Malaysia get ready for AI. I built career directions.</p><div class="f-foot"><span class="mono">View project</span><span class="f-go">&#8599;</span></div></div>
       <button class="hit" type="button" aria-label="Open AI-Wrevolusi"></button>
       <template>
         <div class="top"><span class="mono">03 · Team project · UN SDG 5</span><h3>AI-Wrevolusi</h3></div>
         <div class="body">
-          <p>A six person Monash team project that helps working women in Malaysia get ready for AI. I built the career directions feature.</p>
+          <p>A six person Monash University team project that helps working women in Malaysia get ready for AI. I built the career directions feature.</p>
           <h4>My part</h4>
           <ul>
             <li>I built the career directions feature from start to finish: a FastAPI service, a React page and tests. It ranks ESCO occupations by how much they overlap with the skills a user has or is learning, essential skills first, inside the same occupation category.</li>
@@ -627,7 +637,7 @@ footer{background:var(--ink);color:var(--on-ink);padding:110px 0 32px;overflow:h
   <div class="about">
     <div class="pic rv"><img src="assets/about.png" alt="Ashraf smiling"></div>
     <div class="txt">
-      <p class="scrub">I recently finished my Master's in Artificial Intelligence at Monash University Malaysia. Most of my recent work is around RAG and LLM apps, but I enjoy the engineering side just as much: building the backend, testing what works and figuring out what needs fixing.</p>
+      <p class="scrub">I recently finished my Master's in Artificial Intelligence at Monash University. Most of my recent work is around RAG and LLM apps, but I enjoy the engineering side just as much: building the backend, testing what works and figuring out what needs fixing.</p>
       <p class="scrub">Outside tech I cook, sketch, keep fish and write. I have done public speaking and creative writing competitions too, so I'm comfortable presenting ideas and explaining my work.</p>
       <div class="chips rv"><span>Python</span><span>LLMs</span><span>RAG</span><span>BM25 and embeddings</span><span>LLM as judge</span><span>Streamlit</span><span>FastAPI</span><span>Java</span><span>C++</span></div>
     </div>
@@ -637,7 +647,7 @@ footer{background:var(--ink);color:var(--on-ink);padding:110px 0 32px;overflow:h
 <section id="education" class="blk"><div class="wrap">
   <div class="sh">
     <div><div class="mono"><b>04</b><span>Where I studied</span></div><h2>Education.</h2></div>
-    <p>From school in India to a Master's at Monash.</p>
+    <p>From school in India to a Master's at Monash University.</p>
   </div>
   <div class="xp">
     <div class="xr rv"><div class="when">2025 to 2026</div><div><h3>Master of Artificial Intelligence<span class="now" title="Recently completed"></span></h3><div class="org">Monash University</div></div><p>Coursework in Machine Learning, Natural Language Processing, Multi Agent Systems and Automated Planning.</p><span class="kind">Master's</span></div>
@@ -845,7 +855,7 @@ document.getElementById('cf').addEventListener('submit',function(e){
     scrub.forEach(function(o){var r=o.p.getBoundingClientRect();var k=rm?1:clamp((h*.85-r.top)/(r.height+h*.3),0,1.001);var n=Math.floor(k*o.spans.length+.999);o.spans.forEach(function(s,i){s.classList.toggle('on',i<n)})});
     cnts.forEach(function(c){if(!c.done&&c.e.getBoundingClientRect().top<h*.92)count(c)});
     if(rm)return;
-    portrait.style.transform='translateY('+clamp(y*-.06,-40,0)+'px)';
+    var pr=portrait.parentElement.getBoundingClientRect();portrait.style.translate='0 '+((pr.top+pr.height/2-h/2)*-0.07)+'px';
     fls.forEach(function(f){f.style.translate='0 '+(y*(+f.dataset.sp||0))+'px'});
     var ar=aboutImg.parentElement.getBoundingClientRect();aboutImg.style.transform='translateY('+clamp((ar.top+ar.height/2-h/2)*-.06,-24,24)+'px) scale(1.12)';
     var fr=fname.getBoundingClientRect();var k=clamp((h-fr.top)/(fr.height*1.2),0,1);fname.style.transform='translateY('+((1-k)*40)+'%)';
@@ -876,6 +886,12 @@ document.getElementById('cf').addEventListener('submit',function(e){
     window.addEventListener('scroll',function(){var h=H();fs.forEach(function(f){var r=f.getBoundingClientRect();f.classList.toggle('peek',r.top<h*.55&&r.bottom>h*.45)})},{passive:true});
   }
 
+  /* landing photo follows the mouse a little, in layers */
+  var hp=document.querySelector('.hero-photo'),hw=document.querySelector('.hero-wrap');
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!rm){
+    hw.addEventListener('mousemove',function(e){var r=hw.getBoundingClientRect();hp.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*2);hp.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*2)});
+    hw.addEventListener('mouseleave',function(){hp.style.setProperty('--mx',0);hp.style.setProperty('--my',0)});
+  }
   /* custom cursor on desktop */
   var cur=document.querySelector('.cur');
   if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!rm){
