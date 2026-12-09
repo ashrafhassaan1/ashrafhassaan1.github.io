@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ashraf Ali Hassan — AI Engineer</title>
-<meta name="description" content="AI Engineer building LLM and RAG systems. Master of Artificial Intelligence, Monash University.">
+<title>Ashraf Ali Hassan, AI Engineer</title>
+<meta name="description" content="Ashraf Ali Hassan is an AI engineer who builds LLM and RAG apps. Master of Artificial Intelligence student at Monash University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -70,20 +70,37 @@ h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(30px,4vw
 .metrics{display:flex;gap:20px;margin:6px 0 20px;flex-wrap:wrap}
 .metrics b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:30px;color:var(--accent);line-height:1.1}
 .metrics span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.more{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}.more b{font-family:'Playfair Display',serif;font-weight:500;font-size:19px}.more p{color:#444;font-size:14.5px;margin-top:4px}.more a{color:var(--accent);border-bottom:1px solid var(--accent)}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}.more-work b{font-family:'Playfair Display',serif;font-weight:500;font-size:19px}.more-work p{color:#444;font-size:14.5px;margin-top:4px}.more-work a{color:var(--accent);border-bottom:1px solid var(--accent)}
 
-/* expandable project details */
-.project-card{align-self:start}
-.project-card .project-toggle{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;width:max-content;max-width:100%;margin:10px 0 14px;padding:10px 14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.project-card .project-toggle:hover,.project-card .project-toggle:focus-visible{background:var(--accent-soft);border-color:var(--accent);outline:none}
-.project-card .project-toggle span{font-size:17px;line-height:1;color:var(--accent)}
-.project-details{margin-top:8px;padding-top:18px;border-top:1px solid var(--line);animation:detailsIn .2s ease}
-.project-details[hidden]{display:none}
-.project-details p{margin:0 0 14px}
-.project-card.big .right{display:block}
-.project-card.big .right .stack{margin-top:0}
-@keyframes detailsIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
-
+.hint{color:var(--mute);font-size:14px;margin:-18px 0 22px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;align-items:start}
+.proj{background:#fff;border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
+.proj:hover,.proj.open{border-color:var(--accent)}
+.proj:hover{box-shadow:0 8px 24px rgba(0,0,0,.05)}
+.proj .head{all:unset;display:block;box-sizing:border-box;width:100%;padding:28px;cursor:pointer}
+.proj .head:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.proj .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.proj h3{font-family:'Playfair Display',serif;font-weight:500;font-size:25px;margin-bottom:8px}
+.proj .head p{color:#444;font-size:15px;margin-bottom:16px}
+.proj .hl{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.proj .hl b{font-family:'Playfair Display',serif;font-weight:400;font-size:28px;color:var(--accent)}
+.proj .hl span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.proj .more{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.proj .more i{position:relative;width:18px;height:18px;border:1px solid var(--ink);border-radius:50%}
+.proj .more i::before,.proj .more i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:1px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .3s}
+.proj .more i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.proj.open .hl{display:none}
+.proj.open .more i::after{transform:translate(-50%,-50%) rotate(0)}
+.proj .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.proj.open .panel{grid-template-rows:1fr}
+.proj .inner{overflow:hidden;padding:0 28px}
+.proj.open .inner{padding:4px 28px 28px;border-top:1px solid var(--line);margin:0 28px;padding-left:0;padding-right:0}
+.proj .inner ul{list-style:none;color:#444;font-size:14.5px;margin:16px 0}
+.proj .inner li{padding-left:16px;position:relative;margin-bottom:10px}
+.proj .inner li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:1px;background:var(--accent)}
+.proj .metrics{margin-top:18px}
+.more-work{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.proj.wide .pubgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:0 48px;padding-top:18px}.proj.wide .head p{margin-bottom:18px}.proj .pubsec ul{margin:0}.proj .pubsec li{margin-bottom:8px}.lead2{margin-top:-8px}
 /* skills + about */
 .two{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:center}
 .about-img img{width:100%;display:block;filter:none}
@@ -134,7 +151,7 @@ footer .wrap{display:flex;justify-content:space-between}
  .focus{grid-template-columns:1fr 1fr}
  .focus div{border-bottom:1px solid var(--line)}
  .ach{grid-template-columns:1fr 1fr}
- .projects,.two,.more-grid{grid-template-columns:1fr}
+ .projects,.two,.more-grid,.proj.wide .pubgrid{grid-template-columns:1fr}
  .card.big{grid-column:auto;display:flex;flex-direction:column}
  .card.big .right{margin-top:8px}
  .tl{grid-template-columns:1fr}
@@ -145,6 +162,8 @@ footer .wrap{display:flex;justify-content:space-between}
 }
 @media(max-width:560px){
  .wrap{padding:0 20px}
+ .proj .head{padding:22px 20px}
+ .proj.open .inner{margin:0 20px}
  .focus,.ach{grid-template-columns:1fr}
  .focus div{border-right:0;padding:24px 4px}
  .card{padding:24px 20px}
@@ -167,13 +186,14 @@ footer .wrap{display:flex;justify-content:space-between}
 <main id="top">
 <div class="wrap hero">
   <div>
-    <div class="eyebrow open"><i></i>Looking for AI engineering roles</div>
+    <div class="eyebrow open"><i></i>Open to work · AI engineer roles</div>
     <h1>Ashraf<br>Ali Hassan</h1>
     <div class="role">AI Engineer &nbsp;·&nbsp; LLMs · RAG · Machine Learning</div>
     <div class="rule"></div>
-    <p class="lead">I recently completed my Master of Artificial Intelligence at Monash. I build projects around LLMs, RAG and machine learning, and I like making sure they work properly beyond a demo.</p>
+    <p class="lead">I'm an AI Engineer and a recent Master of Artificial Intelligence graduate from Monash University Malaysia.</p>
+    <p class="lead lead2">I like building LLM and RAG applications, testing how well they work, and deploying them so people can actually try them. I'm interested in turning AI ideas into practical applications and continuously improving them through hands on work.</p>
     <div class="cta">
-      <a class="btn dark" href="#work">View my work &rarr;</a>
+      <a class="btn dark" href="#work">See my projects &rarr;</a>
       <a class="btn ghost" href="assets/Ashraf_Ali_Hassan_CV.pdf" download>Download CV</a>
     </div>
   </div>
@@ -182,173 +202,215 @@ footer .wrap{display:flex;justify-content:space-between}
 
 <section style="padding:0 0 84px"><div class="wrap">
   <div class="focus">
-    <div><span class="num">01</span><h3>LLMs and RAG</h3><p>Building question answering systems with hybrid search, citations and evaluation.</p></div>
-    <div><span class="num">02</span><h3>Machine learning and NLP</h3><p>Working with transformers, text data and sentiment analysis.</p></div>
-    <div><span class="num">03</span><h3>AI beyond LLMs</h3><p>Some of my university work includes multi agent systems, planning and reinforcement learning.</p></div>
-    <div><span class="num">04</span><h3>Building and deploying</h3><p>Using FastAPI, Docker and testing to turn projects into working applications.</p></div>
+    <div><span class="num">01</span><h3>LLM and RAG apps</h3><p>Search and answers that point back to where they came from.</p></div>
+    <div><span class="num">02</span><h3>Machine learning and NLP</h3><p>Transformers, text classification, and the sentiment analysis paper I co wrote.</p></div>
+    <div><span class="num">03</span><h3>Multi agent systems</h3><p>Planning for many agents, Q learning, and a bit of game theory.</p></div>
+    <div><span class="num">04</span><h3>Getting it online</h3><p>FastAPI, Docker, tests, and live demos you can click on.</p></div>
   </div>
 </div></section>
 
 <section id="work" class="alt"><div class="wrap">
-  <div class="sec-head reveal"><div><div class="eyebrow green">Selected work</div><h2>Projects</h2></div><a href="https://github.com/ashrafhassaan1/" target="_blank" rel="noopener">All on GitHub &rarr;</a></div>
+  <div class="sec-head"><div><div class="eyebrow green">Selected work</div><h2>Projects</h2></div><a href="https://github.com/ashrafhassaan1/" target="_blank" rel="noopener">All on GitHub &rarr;</a></div>
+  <p class="hint">Tap a project to see the details.</p>
   <div class="projects">
-    <article class="card big project-card reveal">
-      <div class="left">
-        <div class="tag">RAG · Tested · Live demo</div>
-        <h3>plantation-rag: annual report Q&amp;A</h3>
-        <p>I built a question answering app for the FY2025 annual reports of KLK, IOI and SD Guthrie. It answers questions using the reports and points to the page where the information came from.</p>
+
+    <article class="proj open">
+      <button class="head" type="button" aria-expanded="true">
+        <div class="tag">RAG · Live demo</div>
+        <h3>Plantation RAG</h3>
+        <p>Ask a question about the FY2025 annual reports of three Malaysian plantation companies and get an answer with the exact page it came from.</p>
+        <div class="hl"><b>26/31</b><span>correct on the held out test</span></div>
+        <span class="more"><i></i>Details</span>
+      </button>
+      <div class="panel"><div class="inner">
         <div class="metrics">
-          <div><b>26/31</b><span>correct on held out test</span></div>
+          <div><b>26/31</b><span>answered correctly</span></div>
           <div><b>4/4</b><span>unanswerable questions refused</span></div>
           <div><b>0.81</b><span>Recall@10</span></div>
         </div>
-        <button class="project-toggle" type="button" aria-expanded="false">View project details <span aria-hidden="true">＋</span></button>
-      </div>
-      <div class="right project-details" hidden>
         <ul>
-          <li>Uses BM25 keyword search and bge small semantic search, then combines the results with Reciprocal Rank Fusion.</li>
-          <li>I created a 131 question evaluation set with separate development and test questions. The test set was run once with the settings fixed.</li>
-          <li>I checked the LLM judge against 123 human labelled examples. Agreement was strong, with Cohen's kappa scores of 1.00 for gpt oss 120b and 0.97 for Gemini.</li>
-          <li>GitHub Actions checks the main evaluation results and whether the README matches them. The live demo uses the same index as the evaluated version, verified with SHA 256.</li>
+          <li>I search with BM25 and BGE small together and join the results with RRF. The code throws out any citation to a page the model was never shown.</li>
+          <li>I wrote 131 questions and split them into dev and test. I ran the test split once, on frozen settings.</li>
+          <li>To trust the LLM judge, I checked it against 123 blind human labels without tuning the prompt. Cohen's kappa came out at 1.00 for GPT OSS 120B and 0.97 for Gemini.</li>
+          <li>A GitHub Actions check fails the build if a headline number drops or the README stops matching the results. The live demo runs the exact system I evaluated, and I verify the index with SHA 256.</li>
         </ul>
         <div class="links"><a href="https://plantation-rag.streamlit.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/ashrafhassaan1/plantation-rag" target="_blank" rel="noopener">GitHub</a></div>
-        <div class="stack">Python · BM25 · bge small · Gemini · Streamlit · CI</div>
-      </div>
+        <div class="stack">Python, BM25, BGE small, Gemini, Streamlit, CI</div>
+      </div></div>
     </article>
 
-    <article class="card big project-card reveal">
-      <div class="left">
-        <div class="tag">RAG · Deployed</div>
-        <h3>menu-rag: dietary menu planner</h3>
-        <p>I turned a university NLP assignment into an app that builds three course menus while checking dietary requirements such as vegan, gluten free and nut free. It searches across a collection of around 160,000 recipes.</p>
+    <article class="proj">
+      <button class="head" type="button" aria-expanded="false">
+        <div class="tag">RAG · Live demo</div>
+        <h3>Menu RAG</h3>
+        <p>Plans a three course menu around dietary needs like vegan, gluten free or nut free, searching 160k recipes. It started as a university NLP assignment.</p>
+        <div class="hl"><b>78 s to 1 ms</b><span>search time</span></div>
+        <span class="more"><i></i>Details</span>
+      </button>
+      <div class="panel"><div class="inner">
         <div class="metrics">
-          <div><b>78s → 1ms</b><span>query time</span></div>
-          <div><b>19/21 → 2/21</b><span>menus with a violation</span></div>
+          <div><b>78 s to 1 ms</b><span>search time</span></div>
+          <div><b>19/21 to 2/21</b><span>menus with a rule broken</span></div>
           <div><b>160k</b><span>recipes</span></div>
         </div>
-        <button class="project-toggle" type="button" aria-expanded="false">View project details <span aria-hidden="true">＋</span></button>
-      </div>
-      <div class="right project-details" hidden>
         <ul>
-          <li>Uses BM25 retrieval with a precomputed sparse matrix to make searches much faster.</li>
-          <li>Dietary requirements are enforced as hard filters using ingredient tags, rather than relying on the language model to remember every restriction.</li>
-          <li>I tested the ingredient tagger on 100 randomly selected recipes. Precision ranged from 0.85 to 1.00 and recall from 0.86 to 1.00 across the tags.</li>
-          <li>I fixed around 15 bugs and added regression tests for them. The project currently has 80 tests. Two LLM judges were also used to check the dietary results, with Cohen's kappa of 0.78.</li>
+          <li>Search used to take 78 seconds. BM25 on a precomputed sparse matrix brought it down to about 1 ms.</li>
+          <li>Dietary rules are hard filters on ingredient tags, not keywords in the query. Two LLM judges from different model families (Cohen's kappa 0.78) scored the held out test, and menus with a dish that broke the rules went from 19 of 21 to 2 of 21.</li>
+          <li>I checked the tagger on 100 random recipes (precision 0.85 to 1.00 and recall 0.86 to 1.00 per tag), fixed about 15 bugs, and added a regression test for each. There are 80 tests now.</li>
+          <li>It runs on Hugging Face Spaces.</li>
         </ul>
         <div class="links"><a href="https://huggingface.co/spaces/ashrafhassan/menu-rag" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/ashrafhassaan1/menu-rag" target="_blank" rel="noopener">GitHub</a></div>
-        <div class="stack">Python · BM25 · FastAPI · Docker · Gradio · Hugging Face Spaces</div>
-      </div>
+        <div class="stack">Python, BM25, FastAPI, Docker, Gradio, Hugging Face Spaces</div>
+      </div></div>
     </article>
 
-    <article class="card project-card reveal">
-      <div class="tag">Team project · UN SDG 5</div>
-      <h3>AI Wrevolusi</h3>
-      <p>A six person project at Monash to help working women in Malaysia explore careers in AI. I worked on the career directions feature, including its FastAPI service, React page and tests.</p>
-      <button class="project-toggle" type="button" aria-expanded="false">View project details <span aria-hidden="true">＋</span></button>
-      <div class="project-details" hidden>
-        <p>The feature compares a user's skills with ESCO occupations and ranks possible career directions based on the overlap. I also led the project documentation and team presentations.</p>
+    <article class="proj">
+      <button class="head" type="button" aria-expanded="false">
+        <div class="tag">Team project · UN SDG 5</div>
+        <h3>AI-Wrevolusi</h3>
+        <p>A six person Monash team project that helps working women in Malaysia get ready for AI. I built the career directions feature.</p>
+        <div class="hl"><b>Live site</b><span>FastAPI and React</span></div>
+        <span class="more"><i></i>Details</span>
+      </button>
+      <div class="panel"><div class="inner">
+        <ul>
+          <li>I built the career directions feature from start to finish: a FastAPI service, a React page and tests. It ranks ESCO occupations by how much they overlap with the skills a user has or is learning, essential skills first, inside the same occupation category.</li>
+          <li>I also led the technical documentation and the team presentations, and handled project tracking (LeanKit, Jira, Miro), feedback rounds, handovers, pre deployment checks and the team portfolio.</li>
+        </ul>
         <div class="links"><a href="https://ai-wrevolusi.vercel.app/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/ashrafhassaan1/AI-Wrevolusi" target="_blank" rel="noopener">GitHub</a></div>
-        <div class="stack">Python · FastAPI · PostgreSQL · React · TypeScript</div>
-      </div>
+        <div class="stack">Python, FastAPI, PostgreSQL, React, TypeScript</div>
+      </div></div>
     </article>
 
-    <article class="card reveal">
-      <div class="tag">Multi agent planning</div>
-      <h3>Flatland: train planning</h3>
-      <p>I worked on planning routes for multiple trains on the same railway network without collisions. The system also replans when a train breaks down and tries to recover missed deadlines.</p>
-      <div class="stack">Python · Monash coursework</div>
+    <article class="proj">
+      <button class="head" type="button" aria-expanded="false">
+        <div class="tag">Multi agent planning · Coursework</div>
+        <h3>Flatland train planning</h3>
+        <p>A planner that routes lots of trains across a rail network without collisions, and replans when something breaks down.</p>
+        <div class="hl"><b>Replans</b><span>after breakdowns</span></div>
+        <span class="more"><i></i>Details</span>
+      </button>
+      <div class="panel"><div class="inner">
+        <ul>
+          <li>The first plan comes from prioritised space time A* with reservation tables, so no two trains want the same track at the same time.</li>
+          <li>When a train breaks down, Large Neighbourhood Search repairs the plan and recovers the deadlines that were missed.</li>
+        </ul>
+        <div class="stack">Python, Monash University coursework</div>
+      </div></div>
     </article>
 
-    <article class="card reveal">
-      <div class="tag">Reinforcement learning</div>
-      <h3>MARL: multi agent Q learning</h3>
-      <p>Two independent Q learning agents learn to coordinate through a shared bottleneck that can flood, without communicating with each other. The agents achieved 100% mission success in the tested setup.</p>
-      <div class="stack">Python · Monash coursework</div>
+    <article class="proj">
+      <button class="head" type="button" aria-expanded="false">
+        <div class="tag">Reinforcement learning · Coursework</div>
+        <h3>Multi agent Q learning</h3>
+        <p>Two agents learn to get through a shared bottleneck that floods at random, without talking to each other.</p>
+        <div class="hl"><b>100%</b><span>mission success</span></div>
+        <span class="more"><i></i>Details</span>
+      </button>
+      <div class="panel"><div class="inner">
+        <ul>
+          <li>I trained two independent tabular Q learning agents. They coordinate with no communication and reached 100% mission success.</li>
+          <li>I then analysed the crossing decision with Nash equilibria and replicator dynamics.</li>
+        </ul>
+        <div class="stack">Python, Monash University coursework</div>
+      </div></div>
     </article>
+
   </div>
-  <div class="more reveal">
-    <div class="eyebrow green" style="margin-bottom:14px">Earlier work</div>
+  <div class="more-work">
+    <div class="eyebrow green" style="margin-bottom:14px">Older projects</div>
     <div class="more-grid">
-      <div><b>Amazon reviews sentiment analysis</b><p>RoBERTa-based sentiment classification with data visualisation.</p></div>
-      <div><b>Voice assistant</b><p>An Alexa-style assistant in Python using speech recognition and text to speech, later integrated with Whisper.</p></div>
+      <div><b>Amazon reviews sentiment analysis</b><p>Sentiment classification with RoBERTa, plus charts of the results.</p></div>
+      <div><b>Voice assistant</b><p>An Alexa like assistant in Python using speech recognition and text to speech, which I later moved to Whisper.</p></div>
     </div>
   </div>
 </div></section>
 
 <section id="about"><div class="wrap two">
-  <div class="about-img reveal"><img src="assets/about.png" alt="Ashraf smiling"></div>
-  <div class="about reveal">
+  <div class="about-img"><img src="assets/about.png" alt="Ashraf smiling"></div>
+  <div class="about">
     <div class="eyebrow green">About me</div>
-    <h2>A little about me</h2>
-    <p>I recently finished my Master's in Artificial Intelligence at Monash University Malaysia. Most of my recent work has been around RAG and LLM applications, but I also enjoy the engineering side of things: building the backend, testing what works and figuring out what needs fixing.</p>
-    <p>Outside tech, I enjoy cooking, sketching, keeping fish and writing. I have also taken part in public speaking and creative writing competitions, so I am comfortable presenting ideas and explaining my work.</p>
-    <div class="chips"><span>Python</span><span>LLMs</span><span>RAG</span><span>BM25 / embeddings</span><span>LLM judge</span><span>Streamlit</span><span>FastAPI</span><span>Java</span><span>C++</span></div>
+    <h2>Hi, I'm Ashraf.</h2>
+    <p>I'm a recent Master of Artificial Intelligence graduate from Monash University Malaysia. I enjoy taking an idea out of a notebook and turning it into something people can actually use online. I also care about making sure it works well, not just getting it to run.</p>
+    <p>Menu RAG started as a university assignment. I kept working on it beyond the coursework, improving its performance, testing it more thoroughly and eventually putting it online.</p>
+    <p>Away from the screen, I keep fish, sometimes cook and sing. I've also won a few prizes for creative writing and public speaking over the years. These experiences, I think, have shaped how I communicate and share ideas with others.</p>
+    <div class="chips"><span>Python</span><span>LLMs</span><span>RAG</span><span>BM25 and embeddings</span><span>LLM as judge</span><span>Streamlit</span><span>FastAPI</span><span>Java</span><span>C++</span></div>
   </div>
 </div></section>
 
 <section id="skills" class="alt"><div class="wrap">
-  <div class="sec-head reveal"><div><div class="eyebrow green">Toolkit</div><h2>Skills</h2></div></div>
-  <div class="skills reveal">
+  <div class="sec-head"><div><div class="eyebrow green">Toolkit</div><h2>Skills</h2></div></div>
+  <div class="skills">
     <div><h4>Languages</h4><p>Python, Java, C++, SQL</p></div>
-    <div><h4>Generative AI &amp; NLP</h4><p>LLMs, RAG, hybrid retrieval (BM25 + dense), embeddings, LLM judge evaluation</p></div>
+    <div><h4>Generative AI and NLP</h4><p>LLMs, RAG, hybrid retrieval (BM25 and dense), embeddings, LLM as judge evaluation</p></div>
     <div><h4>Machine learning</h4><p>Transformers, Pandas, NumPy, reinforcement learning, model evaluation</p></div>
-    <div><h4>Engineering &amp; deployment</h4><p>FastAPI, Docker, Streamlit, Gradio, Hugging Face Spaces, Git, GitHub Actions, pytest</p></div>
+    <div><h4>Engineering and deployment</h4><p>FastAPI, Docker, Streamlit, Gradio, Hugging Face Spaces, Git, GitHub Actions, pytest</p></div>
   </div>
 </div></section>
 
 <section id="education"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow green">Where I studied</div><h2>Education</h2></div></div>
   <div class="tl">
-    <div class="when">2025 – 2026</div>
-    <div class="what"><h3>Master of Artificial Intelligence</h3><div class="org">Monash University Malaysia</div><p>Completed coursework in Machine Learning, Natural Language Processing, Multi Agent Systems and Automated Planning.</p></div>
-    <div class="when">2020 – 2024</div>
-    <div class="what"><h3>B.Tech, Computer Science &amp; Engineering</h3><div class="org">Glocal University, India</div><p>Glocal Scholarship, awarded to the top 10 students of the university.</p></div>
-    <div class="when">2018 – 2020</div>
-    <div class="what"><h3>School</h3><div class="org">ISC 2020: 86% · ICSE 2018: 83%</div><p>Scored 100/100 in Computer Science in ISC 2020.</p></div>
+    <div class="when">2025 to 2026</div>
+    <div class="what"><h3>Master of Artificial Intelligence</h3><div class="org">Monash University</div><p>Coursework in Machine Learning, Natural Language Processing, Multi Agent Systems and Automated Planning.</p></div>
+    <div class="when">2020 to 2024</div>
+    <div class="what"><h3>B.Tech in Computer Science and Engineering</h3><div class="org">Glocal University, India. CGPA 8.89 out of 10</div><p>I got the Glocal Scholarship, which goes to the top 10 students in the university.</p></div>
+    <div class="when">2018 to 2020</div>
+    <div class="what"><h3>School</h3><div class="org">ISC 2020: 86%. ICSE 2018: 83%</div><p>I scored 100 out of 100 in Computer Science in ISC.</p></div>
   </div>
 </div></section>
 
 <section id="experience" class="alt"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow green">Where I've worked</div><h2>Experience</h2></div></div>
   <div class="tl">
-    <div class="when">Jun – Aug 2023</div>
-    <div class="what"><h3>Data Analyst Intern</h3><div class="org">Inverted Energy Pvt. Ltd., India</div><p>Worked with battery testing data, automated capacity and energy test processing, and built Tkinter tools and BMS dashboards to help review charge and discharge cycles. I also worked on battery cell classification code that was adopted in the screening process.</p></div>
-    <div class="when">Apr – May 2022</div>
-    <div class="what"><h3>Research Assistant, NLP &amp; Data Engineering</h3><div class="org">Monash University</div><p>Collected and preprocessed 15,000+ tweets for research analysis.</p></div>
+    <div class="when">Jun to Aug 2023</div>
+    <div class="what"><h3>Data Analyst Intern</h3><div class="org">Inverted Energy Pvt. Ltd., India</div><p>I wrote battery cell classification code in Python that the company adopted as a step in its cell screening. I also automated the capacity and energy tests, built Tkinter tools for cleaning, visualising and reporting data, and made dashboards for BMS charge and discharge data.</p></div>
+    <div class="when">Apr to May 2022</div>
+    <div class="what"><h3>Research Assistant, NLP and Data Engineering</h3><div class="org">Monash University</div><p>I collected and cleaned more than 15,000 tweets for a research project using the Twitter API, Twint, BeautifulSoup and Pandas.</p></div>
   </div>
 </div></section>
 
 <section id="publication"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow green">Research</div><h2>Publication</h2></div></div>
-  <article class="card big pub">
-    <div class="left">
-      <div class="tag">IEEE ICAC3N-23 · December 2023 · Review paper</div>
+  <article class="proj wide">
+    <button class="head" type="button" aria-expanded="false">
+      <div class="tag">IEEE ICAC3N 2023 · Review paper</div>
       <h3>Review of Efficient Methods for Sentiment Analysis of E-Commerce Customer Review using Machine Learning Techniques</h3>
-      <p>Presented at the 5th IEEE International Conference on Advances in Computing, Communication Control and Networking (ICAC3N), Greater Noida, India, 15–16 December 2023. Co-authored with P K Bharti, Pramod Kumar, Mohit Kumar Sharma and Mohd. Zaid, Glocal University.</p>
-      <ul>
-        <li>I proposed the study and the questions it asks.</li>
-        <li>I wrote the comparative literature review.</li>
-        <li>I presented the paper at the conference.</li>
-      </ul>
-      <div class="links"><a href="https://ieeexplore.ieee.org/document/10541681" target="_blank" rel="noopener">Read on IEEE Xplore</a><a href="https://doi.org/10.1109/ICAC3N60023.2023.10541681" target="_blank" rel="noopener">DOI</a></div>
-    </div>
-    <div class="right">
-      <div class="pubsec"><h4>The problem</h4><p>Buying decisions on e-commerce sites are heavily shaped by reviews, but both shoppers and businesses struggle to read them all. The paper looks at classifying reviews as positive, neutral or negative with machine learning, and asks two questions: how useful is word embedding for review sentiment analysis, and which models work best?</p></div>
-      <div class="pubsec"><h4>Literature reviewed</h4><p>Deep learning architectures for sentiment analysis (Yadav &amp; Vishwakarma); deep learning and word embeddings for aspect-based sentiment on Yelp reviews (Alamoudi &amp; Alghamdi); and e-commerce review analysis using n-grams, part-of-speech tags and syntactic features, including the challenges of data volume, noise and bias (Singh et al.). These are compared in a table of methods and findings.</p></div>
-      <div class="pubsec"><h4>Pipeline it describes</h4><p><b>Pre-processing</b> (spelling correction, punctuation and stop-word removal, lemmatisation) → <b>word embeddings</b> (BERT, ELMo, FastText) → <b>models</b> (CNN, LSTM, RMDL) → sentiment classes, then evaluation.</p></div>
-      <div class="pubsec"><h4>Conclusion</h4><p>BERT, ELMo and FastText for embeddings, and CNN, LSTM and RMDL for classification, are identified as the most efficient and widely used approaches, with promising results on categorising reviews. Future work: combine them with other NLP methods for deeper sentiment analysis.</p></div>
-    </div>
+      <p>Presented at the 5th IEEE International Conference on Advances in Computing, Communication Control and Networking (ICAC3N), Greater Noida, India, on 15 and 16 December 2023.</p>
+      <span class="more"><i></i>Details</span>
+    </button>
+    <div class="panel"><div class="inner">
+      <div class="pubgrid">
+        <div>
+          <div class="pubsec"><h4>My part</h4>
+            <ul>
+              <li>Came up with the study and the questions it asks.</li>
+              <li>Wrote the comparison of the existing research.</li>
+              <li>Presented the paper at the conference.</li>
+            </ul>
+          </div>
+          <div class="pubsec"><h4>Written with</h4><p>P K Bharti, Pramod Kumar, Mohit Kumar Sharma and Mohd. Zaid, Glocal University.</p></div>
+          <div class="links"><a href="https://ieeexplore.ieee.org/document/10541681" target="_blank" rel="noopener">Read on IEEE Xplore</a><a href="https://doi.org/10.1109/ICAC3N60023.2023.10541681" target="_blank" rel="noopener">DOI</a></div>
+        </div>
+        <div>
+          <div class="pubsec"><h4>What it's about</h4><p>Reviews decide a lot of what people buy online, but nobody can read them all. The paper looks at sorting reviews into positive, neutral and negative with machine learning, and asks two things: how useful is word embedding for this, and which models work best?</p></div>
+          <div class="pubsec"><h4>Studies it looks at</h4><p>Deep learning for sentiment analysis (Yadav and Vishwakarma), deep learning with word embeddings on Yelp reviews (Alamoudi and Alghamdi), and ecommerce review analysis with n grams, part of speech tags and syntax features, including the trouble with data volume, noise and bias (Singh et al.). The paper compares them in a table.</p></div>
+          <div class="pubsec"><h4>The pipeline it describes</h4><p><b>Pre processing</b> (spelling fixes, removing punctuation and stop words, lemmatisation), then <b>word embeddings</b> (BERT, ELMo, FastText), then <b>models</b> (CNN, LSTM, RMDL) that give a sentiment class, then evaluation.</p></div>
+          <div class="pubsec"><h4>What it concludes</h4><p>BERT, ELMo and FastText for embeddings, and CNN, LSTM and RMDL for classification, come out as the most efficient and most used approaches. The paper is a review, so it has no new experiments. It suggests combining these with other NLP methods in future work.</p></div>
+        </div>
+      </div>
+    </div></div>
   </article>
 </div></section>
 
 <section id="achievements" class="alt"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow green">Recognition</div><h2>Achievements</h2></div></div>
   <div class="ach">
-    <div><b>Glocal Scholarship</b><p>Top 10 students of the university, 2020 – 2024.</p></div>
-    <div><b>100/100 in Computer Science</b><p>Full marks in ISC 2020 (Class 12).</p></div>
-    <div><b>Star of Meraki, twice</b><p>For organising and designing the Treasure Hunt at the annual fest, 2021 and 2023.</p></div>
-    <div><b>Head of Technical &amp; Backstage</b><p>Led technical operations for Meraki 2023, an event for 1,500+ attendees.</p></div>
-    <div><b>Speaking &amp; writing prizes</b><p>First prize in creative writing among 1000+ students, plus two speech competition prizes.</p></div>
+    <div><b>Glocal Scholarship</b><p>Given to the top 10 students of the university, 2020 to 2024.</p></div>
+    <div><b>Full marks in Computer Science</b><p>100 out of 100 in ISC 2020, Class 12.</p></div>
+    <div><b>Star of Meraki, twice</b><p>For organising and designing the Treasure Hunt at our annual fest in 2021 and 2023.</p></div>
+    <div><b>Head of Technical and Backstage</b><p>I ran the technical side of Meraki 2023, for more than 1,500 people.</p></div>
+    <div><b>Speaking and writing prizes</b><p>First prize in creative writing out of 1000+ students, and two speech competition prizes.</p></div>
     <div><b>Certifications</b><p>Google IT Automation with Python (Coursera, 2023) and Java Programming (IIT Bombay).</p></div>
   </div>
 </div></section>
@@ -357,12 +419,12 @@ footer .wrap{display:flex;justify-content:space-between}
   <div style="text-align:center;margin-bottom:40px">
     <div class="eyebrow green">Connect</div>
     <h2 style="margin:10px 0 12px">Let's connect</h2>
-    <p style="color:var(--mute);max-width:520px;margin:0 auto">I am looking for entry level AI engineering roles. You can reach me here.</p>
+    <p style="color:var(--mute);max-width:520px;margin:0 auto">I'm looking for AI engineer roles. You can find me here.</p>
   </div>
   <div class="links-list">
     <a class="cc" href="mailto:ashrafalihassan012@gmail.com"><span>Email</span>ashrafalihassan012@gmail.com</a>
     <a class="cc" href="https://github.com/ashrafhassaan1/" target="_blank" rel="noopener"><span>GitHub</span>ashrafhassaan1</a>
-    <a class="cc" href="https://www.linkedin.com/in/ashraf-ali-hassan/" target="_blank" rel="noopener"><span>LinkedIn</span>ashraf-ali-hassan</a>
+    <a class="cc" href="https://www.linkedin.com/in/ashraf-ali-hassan/" target="_blank" rel="noopener"><span>LinkedIn</span>ashraf ali hassan</a>
     <a class="cc" href="assets/Ashraf_Ali_Hassan_CV.pdf" download><span>Resume</span>Download CV (PDF)</a>
   </div>
 </div></section>
@@ -371,32 +433,20 @@ footer .wrap{display:flex;justify-content:space-between}
   <div style="text-align:center;margin-bottom:40px">
     <div class="eyebrow green">Let's talk</div>
     <h2 style="margin:10px 0 12px">Send me a message</h2>
-    <p style="color:var(--mute);max-width:520px;margin:0 auto">Have a role in mind or want to work on something together? Send me a message.</p>
+    <p style="color:var(--mute);max-width:520px;margin:0 auto">Hiring, or want to work on something together? Write a few lines and I'll reply.</p>
   </div>
   <form class="form" id="cf">
     <input id="cn" placeholder="Your name" required>
     <input id="ce" type="email" placeholder="Your email" required>
     <textarea id="cm" rows="5" placeholder="Your message" required></textarea>
     <button class="btn dark" type="submit">Send message &rarr;</button>
-    <small>Your message is sent straight to my inbox.</small>
+    <small>Your message goes straight to my inbox.</small>
     <div id="cstatus" class="status" style="display:none"></div>
   </form>
 </div></section>
 </main>
 <script>
-
-document.querySelectorAll('.project-toggle').forEach(function(button){
-  button.addEventListener('click',function(){
-    var card=button.closest('.project-card');
-    var details=card.querySelector('.project-details');
-    var expanded=button.getAttribute('aria-expanded')==='true';
-    button.setAttribute('aria-expanded',String(!expanded));
-    details.hidden=expanded;
-    button.firstChild.textContent=expanded?'View project details ':'Hide project details ';
-    button.querySelector('span').textContent=expanded?'＋':'−';
-  });
-});
-
+document.querySelectorAll('.proj .head').forEach(function(b){b.addEventListener('click',function(){var p=b.parentElement,o=p.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
 document.getElementById('cf').addEventListener('submit',function(e){
   e.preventDefault();
   var to='ashrafalihassan012@gmail.com',btn=this.querySelector('button'),st=document.getElementById('cstatus');
