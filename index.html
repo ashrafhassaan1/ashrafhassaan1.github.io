@@ -751,7 +751,7 @@ footer{background:var(--ink);color:var(--on-ink);padding:110px 0 32px;overflow:h
 </div></footer>
 
 <script>
-/* contact form (FormSubmit, falls back to mailto) */
+/* contact form (Web3Forms, 10 s limit, falls back to mailto) */
 document.getElementById('cf').addEventListener('submit',function(e){
   e.preventDefault();
   var to='ashrafalihassan012@gmail.com',btn=this.querySelector('button'),st=document.getElementById('cstatus');
@@ -759,14 +759,17 @@ document.getElementById('cf').addEventListener('submit',function(e){
   var subj='Portfolio enquiry from '+n,body=m+'\n\n'+n+' ('+f+')';
   var mail='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
   var fallback='Could not send from here. Please <a href="'+mail+'">email me directly</a> at <b>'+to+'</b>.';
-  btn.disabled=true;btn.textContent='Sending...';
-  fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({name:n,email:f,message:m,_subject:subj,_replyto:f,_template:'table',_captcha:'false'})})
+  var form=this;btn.disabled=true;btn.textContent='Sending...';st.style.display='none';
+  var ctrl=window.AbortController?new AbortController():null,done=false;
+  function finish(html){if(done)return;done=true;st.innerHTML=html;st.style.display='block';btn.disabled=false;btn.innerHTML='Send message <span class="arr">&#8599;</span>';}
+  var timer=setTimeout(function(){if(ctrl)ctrl.abort();finish('The form is taking too long to respond. Please <a href="'+mail+'">email me directly</a> at <b>'+to+'</b>.');},10000);
+  fetch('https://api.web3forms.com/submit',{method:'POST',signal:ctrl?ctrl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:'2f233358-2e57-427d-95d9-9f30c19529f0',subject:subj,from_name:'Portfolio contact form',name:n,email:f,replyto:f,message:m})})
   .then(function(r){return r.json()}).then(function(d){
-    if(d.success==='true'||d.success===true){st.innerHTML='Thanks, your message was sent. I will get back to you soon.';document.getElementById('cf').reset();}
-    else{st.innerHTML=fallback;}
-  }).catch(function(){st.innerHTML=fallback;})
-  .finally(function(){st.style.display='block';btn.disabled=false;btn.innerHTML='Send message <span class="arr">&#8599;</span>';});
+    clearTimeout(timer);
+    if(d.success===true||d.success==='true'){finish('Thanks, your message was sent. I will get back to you soon.');form.reset();}
+    else{finish(fallback);}
+  }).catch(function(){clearTimeout(timer);finish(fallback);});
 });
 
 (function(){
