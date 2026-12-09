@@ -100,6 +100,7 @@ h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(30px,4vw
 .form input,.form textarea{font:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:0;resize:vertical}
 .form input:focus,.form textarea:focus{border-color:var(--accent)}
 .form button{cursor:pointer;justify-content:center}
+.status{padding:12px 14px;background:var(--accent-soft);border:1px solid var(--accent);font-size:14px}.status a{color:var(--accent);border-bottom:1px solid var(--accent)}
 .form small{color:var(--mute);font-size:12px}
 .cc{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;margin-bottom:12px;background:#fff;border:1px solid var(--line);font-size:15px;transition:border-color .2s}
 .cc{position:relative;cursor:pointer}.cc::after{content:'\2197';color:var(--accent);margin-left:12px}.cc:hover{border-color:var(--accent);background:var(--accent-soft)}
@@ -333,11 +334,24 @@ footer .wrap{display:flex;justify-content:space-between}
     <input id="ce" type="email" placeholder="Your email" required>
     <textarea id="cm" rows="5" placeholder="Your message" required></textarea>
     <button class="btn dark" type="submit">Send message &rarr;</button>
-    <small>Opens your email app with the message filled in.</small>
+    <small>This opens Gmail (or your email app) with your message filled in, ready to send.</small>
+    <div id="cstatus" class="status" style="display:none"></div>
   </form>
 </div></section>
 </main>
-<script>document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var n=cn.value,m=cm.value,f=ce.value;location.href='mailto:ashrafalihassan012@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+n)+'&body='+encodeURIComponent(m+'\n\n'+n+' ('+f+')')});</script>
+<script>
+document.getElementById('cf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var to='ashrafalihassan012@gmail.com',n=document.getElementById('cn').value,f=document.getElementById('ce').value,m=document.getElementById('cm').value;
+  var subj='Portfolio enquiry from '+n,body=m+'\n\n'+n+' ('+f+')';
+  var mail='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  var gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  var st=document.getElementById('cstatus');
+  st.innerHTML='Almost done. Send it with: <a href="'+gmail+'" target="_blank" rel="noopener">Gmail</a> or <a href="'+mail+'" target="_blank" rel="noopener">your email app</a>. Or email <b>'+to+'</b> directly.';
+  st.style.display='block';
+  window.open(gmail,'_blank','noopener');
+});
+</script>
 
 <footer><div class="wrap"><span>© 2026 Ashraf Ali Hassan</span><span>AI Engineer</span></div></footer>
 
